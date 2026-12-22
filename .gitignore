@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+native/*.node
+assets/icon.iconset/
+
+# Smoke-test screenshots and results contain real local usage data
+smoke-output/
+
+# Local environment and editor files
+.env*
+.DS_Store
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Token Orbit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body inert>
+  <main class="card" aria-label="Token Orbit hardware usage monitor">
+    <i class="screw tl" aria-hidden="true"></i><i class="screw tr" aria-hidden="true"></i>
+    <i class="screw bl" aria-hidden="true"></i><i class="screw br" aria-hidden="true"></i>
+    <div class="pins left" aria-hidden="true"></div><div class="pins right" aria-hidden="true"></div>
+    <section class="details" id="details" aria-label="Detailed token usage">
+      <div class="detail-heading"><span class="eyebrow"><i class="led"></i> DEEP SPACE NETWORK &nbsp; / &nbsp; OPERATIONS</span><button id="close" title="Close details · Esc" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <h1 id="detail-title">Today’s tokens</h1>
+      <div class="periods" role="tablist" aria-label="Breakdown period">
+        <button data-period="today" role="tab" aria-selected="true">Today</button>
+        <button data-period="week" role="tab" aria-selected="false">7 days</button>
+        <button data-period="month" role="tab" aria-selected="false" id="month-tab">This month</button>
+      </div>
+      <nav class="history-nav" aria-label="Browse usage history">
+        <button id="earlier-period" aria-label="Previous period" title="Previous period">‹</button>
+        <label><span id="range-unit">Date</span><input type="date" id="range-date"></label>
+        <button id="later-period" aria-label="Next period" title="Next period">›</button>
+        <button id="current-period" hidden>Back to today</button>
+      </nav>
+      <p id="range-status" role="status" hidden></p>
+      <div class="detail-screen">
+        <div class="sensor-deck"><section class="radar"><div class="station-label">24-HOUR AZIMUTH</div><canvas id="dial" width="360" height="324" aria-label="Token volume by local hour"></canvas><small id="dial-key"></small></section><section class="scope" aria-label="Usage over time">
+          <div class="scope-summary"><div class="station-label">TOKEN TRAFFIC</div><strong id="traffic">—</strong><div id="peak"></div></div>
+          <div class="scope-graph"><div class="scope-head"><h2>Usage over time</h2><span id="resolution"></span></div>
+            <div class="plot-area"><div class="y-axis" aria-hidden="true"></div><div class="chart" role="slider" tabindex="0" aria-label="Usage interval"></div></div>
+            <div class="time-axis" aria-hidden="true"></div>
+            <div class="interval-reading"><b id="interval-label"></b><span class="legend-claude">Claude <strong id="interval-claude"></strong></span><span class="legend-gpt">GPT <strong id="interval-gpt"></strong></span></div>
+          </div></section>
+        </div><div id="instruments"></div>
+        <div id="breakdowns" aria-live="polite"></div>
+        <section class="registry"><header><h2>Signal manifest</h2><nav id="manifest-tabs"></nav></header><div id="manifest-body"></div></section>
+        <details class="flight-log"><summary>Flight recorder <span>Inspect exact interval readings</span></summary><table><thead><tr><th>Local time</th><th>Claude tokens</th><th>GPT tokens</th><th>Usage events</th></tr></thead><tbody></tbody></table></details>
+      </div>
+      <p class="detail-note"><span>LOCAL RECORDS · INCLUDES CACHE</span><span>ESC · CLOSE CONSOLE</span></p>
+    </section>
+    <dialog id="conversation" aria-labelledby="chat-title"><header><button id="chat-back">← Sessions</button><button id="chat-resume" hidden>Continue in Terminal ↗</button></header><small id="chat-provider"></small><h2 id="chat-title"></h2><p id="chat-state" role="status"></p><div id="chat-messages"></div></dialog>
+    <section class="overview" aria-label="Toggle detailed token usage" role="button" tabindex="0" aria-expanded="false" aria-controls="details">
+      <header>
+        <div class="brand"><span class="chip" aria-hidden="true">▦</span><i class="led" aria-hidden="true"></i></div>
+        <div class="actions"><button id="lock-input" aria-label="Lock keyboard and pointer" title="Lock keyboard and pointer"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></button><button id="refresh" aria-label="Refresh usage" title="Refresh usage"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg></button><button id="menu" aria-label="App menu" title="App menu"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button></div>
+      </header>
+      <div class="oled summary-screen">
+        <div class="column-head"><span>TOKENS</span><span class="claude">CLAUDE</span><span class="gpt">GPT</span></div>
+        <div class="usage-row"><span>TODAY</span><strong id="claude-today">—</strong><strong id="openai-today">—</strong></div>
+        <div class="usage-row"><span>7 DAYS</span><strong id="claude-week">—</strong><strong id="openai-week">—</strong></div>
+        <div class="usage-row month-row"><span id="month-label">MONTH</span><strong id="claude-month">—</strong><strong id="openai-month">—</strong></div>
+      </div>
+      <footer><span class="status-dot"></span><span id="status" role="status">SCANNING…</span><span class="hover-hint">PRESS SPACE</span><span class="board-id">TO–02</span></footer>
+    </section>
+    <section id="locked-panel" hidden role="status"><strong>Input locked</strong><span>Press ⌃⌘Q to lock your Mac.</span><small>Sign back in to resume.</small></section>
+  </main>
+  <script src="console.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

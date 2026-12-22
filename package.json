@@ -1,0 +1,23 @@
+{
+  "name": "token-orbit",
+  "productName": "Token Orbit",
+  "version": "1.9.0",
+  "description": "A quiet desktop companion for local Claude Code and Codex token usage.",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "engines": {
+    "node": "^22.15.0 || >=24.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test *.test.mjs && sh native/build.sh test",
+    "package": "electron-packager . 'Token Orbit' --platform=darwin --arch=arm64 --app-bundle-id=local.tokenorbit.desktop --app-category-type=public.app-category.utilities --icon=assets/icon.icns --out=dist --overwrite --ignore='(^/dist|test\\.mjs$|^/README\\.md|^/smoke-output|^/docs|^/\\.(gitignore|nvmrc)$)' --asar.unpack='**/*.node'",
+    "prestart": "sh native/build.sh",
+    "prepackage": "sh native/build.sh"
+  },
+  "devDependencies": {
+    "electron": "45.6.2",
+    "@electron/packager": "20.3.1"
+  }
+}

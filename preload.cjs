@@ -1,0 +1,21 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('orbit',{
+  moveStart:point=>ipcRenderer.send('orbit:move-start',point),
+  move:point=>ipcRenderer.send('orbit:move',point),
+  moveEnd:()=>ipcRenderer.send('orbit:move-end'),
+  openChat:(provider,id)=>ipcRenderer.invoke('orbit:open-chat',provider,id),
+  resumeChat:(provider,id)=>ipcRenderer.invoke('orbit:resume-chat',provider,id),
+  lockInput:()=>ipcRenderer.send('orbit:lock-input'),
+  browse:asOf=>ipcRenderer.send('orbit:history',asOf),
+  refresh:()=>ipcRenderer.send('orbit:refresh'),
+  toggle:()=>ipcRenderer.send('orbit:toggle'),
+  close:()=>ipcRenderer.send('orbit:close'),
+  menu:()=>ipcRenderer.send('orbit:menu'),
+  onInteractive:callback=>ipcRenderer.on('orbit:interactive',(_,active)=>callback(active)),
+  onReveal:callback=>ipcRenderer.on('orbit:reveal',(_,point)=>callback(point)),
+  onState:callback=>ipcRenderer.on('orbit:state',(_,state)=>callback(state)),
+  ready:()=>ipcRenderer.send('orbit:ready'),
+  resizeStart:point=>ipcRenderer.send('orbit:resize-start',point),
+  resizeMove:point=>ipcRenderer.send('orbit:resize-move',point),
+  resizeEnd:()=>ipcRenderer.send('orbit:resize-end'),
+});
