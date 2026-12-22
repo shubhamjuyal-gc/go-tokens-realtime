@@ -14,7 +14,8 @@
     "test": "node --test *.test.mjs && sh native/build.sh test",
     "package": "electron-packager . 'Token Orbit' --platform=darwin --arch=arm64 --app-bundle-id=local.tokenorbit.desktop --app-category-type=public.app-category.utilities --icon=assets/icon.icns --out=dist --overwrite --ignore='(^/dist|test\\.mjs$|^/README\\.md|^/smoke-output|^/docs|^/\\.(gitignore|nvmrc)$)' --asar.unpack='**/*.node'",
     "prestart": "sh native/build.sh",
-    "prepackage": "sh native/build.sh"
+    "prepackage": "sh native/build.sh",
+    "postpackage": "codesign --force --deep --sign - 'dist/Token Orbit-darwin-arm64/Token Orbit.app'"
   },
   "devDependencies": {
     "electron": "45.6.2",

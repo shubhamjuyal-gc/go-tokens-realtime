@@ -44,7 +44,9 @@ Parsed logs are cached in memory by modified time and size, so later refreshes r
 | --- | --- |
 | `npm start` | Builds the native module and runs the app |
 | `npm test` | Unit tests and native key-rule tests; needs no display or real logs |
-| `npm run package` | Builds `dist/Token Orbit-darwin-arm64/Token Orbit.app` |
+| `npm run package` | Builds and locally signs `dist/Token Orbit-darwin-arm64/Token Orbit.app` |
+
+The local (ad hoc) signature lets macOS recognise the app as Token Orbit when you grant permissions. It is not an Apple Developer ID signature.
 
 The packaging script targets `arm64`. The native module is built for the Mac you run it on.
 
